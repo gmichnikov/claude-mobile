@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Sardine Express - Crowded Train Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <!-- Title Screen -->
+    <div id="title-screen" class="screen">
+      <div class="title-content">
+        <h1 class="game-title">SARDINE<br>EXPRESS</h1>
+        <p class="subtitle">Can you survive the commute?</p>
+        <div class="train-ascii">
+          <pre>
+  ___________________________________________________________
+ |  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  |
+ | |_||_||_||_||_||_||_||_||_||_||_||_||_||_||_||_||_||_| |
+ |  ___________________________________________________ __ |
+ | |  O  O  O  O  O  O  O  O  O  O  O  O  O  O  O  O  |__|
+ |_|___________________________________________________|___|
+    o O o O o O o O o O o O o O o O o O o O o O o O o O o
+          </pre>
+        </div>
+        <button id="start-btn" class="game-btn pulse">BOARD THE TRAIN</button>
+        <div class="instructions-hint">
+          <p>Move: Arrow Keys / WASD / Touch</p>
+          <p>Push: Spacebar / Tap Passenger</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+      <div id="hud">
+        <div id="hud-left">
+          <div id="station-display">
+            <span class="hud-label">STOP</span>
+            <span id="station-num">1</span>
+            <span class="hud-divider">/</span>
+            <span id="station-total">10</span>
+          </div>
+          <div id="score-display">
+            <span class="hud-label">SCORE</span>
+            <span id="score">0</span>
+          </div>
+        </div>
+        <div id="hud-right">
+          <div id="comfort-bar-container">
+            <span class="hud-label">COMFORT</span>
+            <div id="comfort-bar-bg">
+              <div id="comfort-bar"></div>
+            </div>
+          </div>
+          <div id="push-cooldown-container">
+            <span class="hud-label">PUSH</span>
+            <div id="push-cooldown-bg">
+              <div id="push-cooldown-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <canvas id="game-canvas"></canvas>
+      <div id="event-banner" class="hidden"></div>
+      <div id="mobile-controls" class="hidden">
+        <div id="joystick-zone">
+          <div id="joystick-base">
+            <div id="joystick-thumb"></div>
+          </div>
+        </div>
+        <button id="push-btn" class="mobile-action-btn">PUSH</button>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen hidden">
+      <div class="gameover-content">
+        <h2 id="gameover-title">GAME OVER</h2>
+        <p id="gameover-message"></p>
+        <div id="final-stats">
+          <div class="stat-row"><span>Stops Survived</span><span id="final-stops">0</span></div>
+          <div class="stat-row"><span>Passengers Dodged</span><span id="final-dodged">0</span></div>
+          <div class="stat-row"><span>Items Collected</span><span id="final-items">0</span></div>
+          <div class="stat-row"><span>Pushes Used</span><span id="final-pushes">0</span></div>
+          <div class="stat-row total"><span>FINAL SCORE</span><span id="final-score">0</span></div>
+        </div>
+        <button id="retry-btn" class="game-btn pulse">TRY AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

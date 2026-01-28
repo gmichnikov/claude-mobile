@@ -1,0 +1,11 @@
+{
+  "name": "sardine-express",
+  "version": "1.0.0",
+  "description": "A fun arcade game about surviving a packed commuter train",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["game", "html5", "canvas", "arcade"],
+  "license": "MIT"
+}
